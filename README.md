@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-# Prowider Project
-
-=======
-=======
->>>>>>> 6b9cec0584b6d573f93a6665736d068c60e672f6
 # Prowider — Lead Generation & Automatic Distribution System
 
 Full-stack web application built with **Next.js (App Router, TypeScript, Tailwind CSS)**, **PostgreSQL + Prisma ORM (Neon)**, **Server-Sent Events (SSE)** for real-time dashboard updates, and **HMAC-SHA256 verified idempotent payment webhooks**.
@@ -13,11 +6,11 @@ Full-stack web application built with **Next.js (App Router, TypeScript, Tailwin
 
 ## Submission Links
 
-- **Working Live Demo URL:** `<ADD_YOUR_VERCEL_URL_HERE>` *(e.g., `https://prowider.vercel.app`)*
-  - Request Service: `<ADD_YOUR_VERCEL_URL_HERE>/request-service`
-  - Provider Dashboard: `<ADD_YOUR_VERCEL_URL_HERE>/dashboard`
-  - Test Tools (Protected): `<ADD_YOUR_VERCEL_URL_HERE>/test-tools`
-- **GitHub Repository URL:** `<ADD_YOUR_GITHUB_REPO_URL_HERE>` *(e.g., `https://github.com/<username>/prowider`)*
+- **Working Live Demo URL:** https://prowider-project1.vercel.app
+  - Request Service: https://prowider-project1.vercel.app/request-service
+  - Provider Dashboard: https://prowider-project1.vercel.app/dashboard
+  - Test Tools (Protected): https://prowider-project1.vercel.app/test-tools
+- **GitHub Repository URL:** https://github.com/NamisDhar/Prowider-Project
 
 ---
 
@@ -140,7 +133,3 @@ Implemented in `src/app/api/webhook/payment-success/route.ts` and `src/lib/secur
 - **No Event-ID Poisoning:** Invalid/missing signature requests are rejected with `401` and logged with a synthetic unique key (`invalid:<claimedEventId>:<uuid>`), storing the claimed `eventId` in `payload` so unauthenticated callers cannot block a legitimate future webhook.
 - **Idempotency:** Checks `PaymentWebhookEvent.eventId` inside the DB transaction (and catches concurrent `P2002` collisions). Replayed events safely return `200` with `{ status: "duplicate_ignored" }` and **never reset a provider's quota twice**.
 - **Server-Side Test Signing:** `/test-tools` never receives `WEBHOOK_SECRET`; it calls `/api/test-tools/simulate-webhook` (protected by `TEST_TOOLS_SECRET`), which signs payloads on the server.
-<<<<<<< HEAD
->>>>>>> 6b9cec0 (Complete Prowider lead generation and distribution system)
-=======
->>>>>>> 6b9cec0584b6d573f93a6665736d068c60e672f6
